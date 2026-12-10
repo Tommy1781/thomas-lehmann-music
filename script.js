@@ -6,6 +6,12 @@ document.querySelector('#year').textContent=new Date().getFullYear();
 // Every audio file is a separate, 45-second edited MP3; original full songs are NOT included in this website.
 const tracks=[
   {
+    "title": "Hear Our Prayer",
+    "artist": "Renee’ Michele & Thomas Lehmann",
+    "audio": "music/hear-our-prayer-preview.mp3",
+    "cover": "covers/hear-our-prayer.webp"
+  },
+  {
     "title": "The Love Time Never Took Away",
     "audio": "music/01-preview.mp3",
     "cover": "covers/01.webp"
@@ -80,6 +86,7 @@ const list=document.querySelector('#track-list');
 const audio=document.querySelector('#audio-player');
 const title=document.querySelector('#current-title');
 const cover=document.querySelector('#current-cover');
+const playerArtist=document.querySelector('.player-artist');
 const search=document.querySelector('#track-search');
 const count=document.querySelector('#music-count');
 const empty=document.querySelector('#no-results');
@@ -91,7 +98,7 @@ function makeRow(t,i){
   const image=document.createElement('img');image.src=t.cover;image.alt='';image.loading='lazy';image.className='track-cover';image.width=52;image.height=52;
   const info=document.createElement('span');info.className='track-text';
   const name=document.createElement('strong');name.textContent=t.title;
-  const artist=document.createElement('small');artist.textContent='Thomas Lehmann · 0:45 preview';
+  const artist=document.createElement('small');artist.textContent=`${t.artist || 'Thomas Lehmann'} · 0:45 preview`;
   info.append(name,artist);
   const play=document.createElement('span');play.className='track-play';play.setAttribute('aria-hidden','true');play.textContent='▶';
   button.append(image,info,play);
@@ -101,7 +108,7 @@ function makeRow(t,i){
 function renderList(){
   const term=search.value.toLocaleLowerCase().trim();
   list.replaceChildren();let shown=0;
-  tracks.forEach((t,i)=>{if(!t.title.toLocaleLowerCase().includes(term))return;
+  tracks.forEach((t,i)=>{if(!`${t.title} ${t.artist || 'Thomas Lehmann'}`.toLocaleLowerCase().includes(term))return;
     const row=makeRow(t,i);row.classList.toggle('active',i===activeIndex);
     if(i===activeIndex)row.setAttribute('aria-current','true');
     list.append(row);shown++;
@@ -113,7 +120,7 @@ function selectTrack(index,playNow=false){
   activeIndex=(index+tracks.length)%tracks.length;
   const t=tracks[activeIndex];
   audio.pause();audio.src=t.audio;audio.load();
-  title.textContent=t.title;cover.src=t.cover;cover.alt=`Cover artwork: ${t.title}`;
+  title.textContent=t.title;playerArtist.textContent=`${t.artist || 'Thomas Lehmann'} · ${t.artist ? 'Composers' : 'Composer'}`;cover.src=t.cover;cover.alt=`Cover artwork: ${t.title}`;
   renderList();
   if(playNow){const p=audio.play();if(p&&typeof p.catch==='function')p.catch(()=>{});}
 }
