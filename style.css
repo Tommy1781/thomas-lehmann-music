@@ -185,3 +185,13 @@
     background-image: linear-gradient(0deg, #11221ffb 2%, #14251ee8 40%, #15241f10 100%), url('assets/hero-thomas-v16.webp');
   }
 }
+
+
+/* Shared musical journey */
+.duo-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,65px);align-items:center}
+.duo-story img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #d6b47f48;box-shadow:0 22px 48px #08191365}
+.duo-copy{max-width:620px;min-width:0}
+.duo-copy h2{margin-bottom:19px}
+.duo-copy p:not(.eyebrow){line-height:1.85;font-size:.98rem;margin:0 0 17px;color:#d6dfd7}
+.duo-copy .duo-lead{font-family:Georgia,serif;font-size:clamp(1.15rem,1.55vw,1.34rem);font-style:italic;color:var(--gold);line-height:1.55;margin-bottom:24px}
+@media(max-width:900px){.duo-story{grid-template-columns:1fr;gap:28px}.duo-copy{max-width:none}}
